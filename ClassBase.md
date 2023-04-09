@@ -24,17 +24,17 @@ ClassBase.Icon is the icon used to represent the class in the select screen, and
 ClassBase.EditTower is called upon placing or upgrading a tower, it can be used to easily manipulate towers
 
 ## ClassBase Example
-An example of a class is the Giant
+An example of a class is the early version of the Giant. This class makes all towers visuals bigger
 
-
+```
 public class Giant : ClassBase
     {
         public override string Name => "Giant";
         public override string Description => "With Dr.Monkeys Giant Potion all monkeys can grow to the size of pat fusty";
 
-        public override string Pros => "All Towers Become BIG \nAll Towers Get Double Damage (up to +5)\nAll Towers Get Double Pierce\nPat Fusty Gets 1.5x Attack Speed";
+        public override string Pros => "All Towers Become BIG";
 
-        public override string Cons => "All Towers Have A 1.5x Large Footprint\nAll Towers Other Than Pat Fusty Get Less Attack Speed";
+        public override string Cons => "FirstLineOfCons\nSecondLineOfCons";
 
         public override Sprite Icon => ModContent.GetSprite<ClassesRemasteredMain>("Giant");
         public override void EditTower(Tower tower)
@@ -44,3 +44,4 @@ public class Giant : ClassBase
             tower.UpdateRootModel(Tower);
         }
     }
+```
