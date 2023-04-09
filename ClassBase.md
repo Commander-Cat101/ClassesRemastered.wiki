@@ -12,10 +12,10 @@ ClassBase.Name is the name used in the selection menu
 ClassBase.Description is the description for the given class
 
 `abstract string ClassBase.Pros { get; }`
-ClassBase.Pros are the pros stitched together with the cons too form the effects of the class
+ClassBase.Pros are the pros stitched together with the cons to form the effects of the class
 
 `abstract string ClassBase.Cons { get; }`
-ClassBase.Pros are the cons stitched together with the pros too form the effects of the class. The pros and cons are stitched together by "- Pros \n" + ClassBase.Pros + "\n\n- Cons \n" + ClassBase.Cons
+ClassBase.Pros are the cons stitched together with the pros to form the effects of the class. The pros and cons are stitched together by "- Pros \n" + ClassBase.Pros + "\n\n- Cons \n" + ClassBase.Cons
 
 `abstract Sprite ClassBase.Icon { get; }`
 ClassBase.Icon is the icon used to represent the class in the select screen, and when selected becomes the icon for the button into the select screen
