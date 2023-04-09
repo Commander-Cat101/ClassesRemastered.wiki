@@ -24,3 +24,8 @@ ClassBase.Icon is the icon used to represent the class in the select screen, and
 ClassBase.EditTower is called upon placing or upgrading a tower, it can be used to easily manipulate towers
 
 ## ClassBase Example
+An example of a class is the Giant
+
+`
+
+`
