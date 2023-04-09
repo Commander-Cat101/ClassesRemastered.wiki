@@ -27,6 +27,9 @@ ClassBase.ShowInSelector determines whether the class is shown in the select scr
 `virtual float CashMultiplier { get; } = 1f`
 ClassBase.CashMultiplier makes it easy to change the amount of cash you get from all sources
 
+`virtual int EffectsHeight { get; } = 800`
+ClassBase.EffectsHeight sets the height of the text in the effects panel
+
 ## ClassBase Example
 An example of a class is the early version of the Giant. This class makes all towers visuals bigger
 
