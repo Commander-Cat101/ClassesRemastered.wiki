@@ -1,9 +1,10 @@
-### ClassBase Overview
+## ClassBase Overview
 ClassBase is the framework of all the classes, this has the data for all classes. At runtime all types that inherit ClassBase are put into a list of avalible classes. 
 
-### ClassBase Properties
+## ClassBase Properties
 `virtual bool ShowInSelector { get; set; } = true`
 ClassBase.ShowInSelector determines whether the class is shown in the select screen
+
 `abstract string ClassBase.Name { get; }`
 ClassBase.Name is the name used in the selection menu
 
@@ -21,3 +22,5 @@ ClassBase.Icon is the icon used to represent the class in the select screen, and
 
 `abstract void EditTower(Tower tower)`
 ClassBase.EditTower is called upon placing or upgrading a tower, it can be used to easily manipulate towers
+
+## ClassBase Example
