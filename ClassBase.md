@@ -1,0 +1,1 @@
+Class base is the framework of all the classes, this has the data for all classes. 
