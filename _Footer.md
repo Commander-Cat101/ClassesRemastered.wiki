@@ -1,1 +1,0 @@
-ClassBase Variables
