@@ -1,1 +1,1 @@
-Footer
+ClassBase Variables
