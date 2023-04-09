@@ -2,8 +2,6 @@
 ClassBase is the framework of all the classes, this has the data for all classes. At runtime all types that inherit ClassBase are put into a list of avalible classes. 
 
 ## ClassBase Properties
-`virtual bool ShowInSelector { get; set; } = true`
-ClassBase.ShowInSelector determines whether the class is shown in the select screen
 
 `abstract string ClassBase.Name { get; }`
 ClassBase.Name is the name used in the selection menu
@@ -22,6 +20,12 @@ ClassBase.Icon is the icon used to represent the class in the select screen, and
 
 `abstract void EditTower(Tower tower)`
 ClassBase.EditTower is called upon placing or upgrading a tower, it can be used to easily manipulate towers
+
+`virtual bool ShowInSelector { get; set; } = true`
+ClassBase.ShowInSelector determines whether the class is shown in the select screen
+
+`virtual float CashMultiplier { get; } = 1f`
+ClassBase.CashMultiplier makes it easy to change the amount of cash you get from all sources
 
 ## ClassBase Example
 An example of a class is the early version of the Giant. This class makes all towers visuals bigger
