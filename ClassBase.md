@@ -27,5 +27,59 @@ ClassBase.EditTower is called upon placing or upgrading a tower, it can be used 
 An example of a class is the Giant
 
 `
+public class Giant : ClassBase
+    {
+        public override string Name => "Giant";
+        public override string Description => "With Dr.Monkey's Giant Potion all monkeys can grow to the size of pat fusty";
 
+        public override string Pros => "All Towers Become BIG \nAll Towers Get Double Damage (up to +5)\nAll Towers Get Double Pierce\nPat Fusty Gets 1.5x Attack Speed";
+
+        public override string Cons => "All Towers Have A 1.5x Large Footprint\nAll Towers Other Than Pat Fusty Get Less Attack Speed";
+
+        public override Sprite Icon => ModContent.GetSprite<ClassesRemasteredMain>("Giant");
+        public override void EditTower(Tower tower)
+        {
+            var Tower = tower.rootModel.Cast<TowerModel>().Duplicate();
+            Tower.displayScale = 1.3f;
+            if (Tower.footprint.Is<CircleFootprintModel>())
+            {
+                Tower.footprint.Cast<CircleFootprintModel>().radius *= 1.5f;
+            }
+            if (Tower.footprint.Is<RectangleFootprintModel>())
+            {
+                Tower.footprint.Cast<RectangleFootprintModel>().xWidth *= 1.5f;
+                Tower.footprint.Cast<RectangleFootprintModel>().yWidth *= 1.5f;
+            }
+            foreach (var damagemodel in Tower.GetDescendants<DamageModel>().ToArray())
+            {
+                if (damagemodel.damage < 6)
+                {
+                    damagemodel.damage *= 2;
+                }
+                else
+                {
+                    damagemodel.damage += 5;
+                }
+            }
+            foreach (var projmodel in Tower.GetDescendants<ProjectileModel>().ToArray())
+            {
+                projmodel.pierce *= 2f;
+            }
+            if (Tower.baseId == "PatFusty")
+            {
+                foreach (var weapon in Tower.GetDescendants<WeaponModel>().ToArray())
+                {
+                    weapon.rate *= 0.66f;
+                }
+            }
+            else
+            {
+                foreach (var weapon in Tower.GetDescendants<WeaponModel>().ToArray())
+                {
+                    weapon.rate *= 2f;
+                }
+            }
+            tower.UpdateRootModel(Tower);
+        }
+    }
 `
