@@ -30,6 +30,11 @@ BaseClass.CashMultiplier makes it easy to change the amount of cash you get from
 `virtual int EffectsHeight { get; } = 800`
 BaseClass.EffectsHeight sets the height of the text in the effects panel
 
+## Methods
+
+`bool IsSelected(BaseClass @class)`
+Returns true if the given class is selected.
+
 ## Example
 An example of a class is the early version of the Giant. This class makes all towers visuals bigger
 
